@@ -1,0 +1,11 @@
+Written before src/hard.cpp was run.
+H1 Eytzinger zigzag is caused by the unpredictable loop exit. A fixed-depth, conditional-move version should bring the
+   small-array power-of-two ratio (throughput) from about 0.57 to within 0.85-1.15.
+H2 The power-of-two penalty of sorted search is caused by probes mapping to the same cache sets. Probing at 7/16 instead
+   of 1/2 should bring the large-array latency ratio from about 1.5 to below 1.15.
+H3 Interleaving B-tree searches overlaps cache misses. A batch of 16 should give at least 2x the throughput of the
+   one-at-a-time B-tree at 256 MB, and little or nothing in small arrays.
+
+Added before src/cachesim.cpp and src/hard2.cpp were run.
+H4 If set conflicts cause the power-of-two penalty, a simulated L2 will show more misses per search at exact powers of two
+   than at neighbouring sizes for the 1/2 probe, and not for the 7/16 probe.
